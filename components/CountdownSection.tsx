@@ -65,53 +65,53 @@ export function CountdownSection() {
 
       {/* Top-Right Pastel Mandala SVG */}
       <svg
-        viewBox="0 0 200 200"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 sm:h-[420px] sm:w-[420px] text-[#8a9e7e]/25"
+        viewBox="0 0 240 240"
+        className="pointer-events-none absolute -top-28 -right-28 h-80 w-80 sm:h-[460px] sm:w-[460px] text-[#6b8e8e]/30"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1"
+        strokeWidth="0.9"
         aria-hidden="true"
       >
-        <circle cx="100" cy="100" r="95" strokeDasharray="4 4" />
-        <circle cx="100" cy="100" r="80" />
-        <circle cx="100" cy="100" r="65" strokeDasharray="3 3" />
-        <circle cx="100" cy="100" r="48" />
-        <circle cx="100" cy="100" r="30" />
-        {Array.from({ length: 16 }).map((_, i) => (
-          <ellipse
-            key={i}
-            cx="100"
-            cy="35"
-            rx="10"
-            ry="30"
-            transform={`rotate(${i * 22.5} 100 100)`}
+        {[114, 102, 88, 74, 58, 42, 26].map((r, idx) => (
+          <circle
+            key={r}
+            cx="120"
+            cy="120"
+            r={r}
+            strokeDasharray={idx % 2 === 0 ? "3 3" : undefined}
           />
+        ))}
+        {Array.from({ length: 24 }).map((_, i) => (
+          <g key={i} transform={`rotate(${i * 15} 120 120)`}>
+            <ellipse cx="120" cy="34" rx="7" ry="26" fill="currentColor" fillOpacity="0.08" />
+            <ellipse cx="120" cy="68" rx="5" ry="18" />
+          </g>
         ))}
       </svg>
 
       {/* Bottom-Left Pastel Mandala SVG */}
       <svg
-        viewBox="0 0 200 200"
-        className="pointer-events-none absolute -bottom-28 -left-28 h-80 w-80 sm:h-[440px] sm:w-[440px] text-[#b03a63]/20"
+        viewBox="0 0 240 240"
+        className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 sm:h-[520px] sm:w-[520px] text-[#6b8e8e]/30"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1"
+        strokeWidth="0.9"
         aria-hidden="true"
       >
-        <circle cx="100" cy="100" r="95" strokeDasharray="4 4" />
-        <circle cx="100" cy="100" r="80" />
-        <circle cx="100" cy="100" r="65" strokeDasharray="3 3" />
-        <circle cx="100" cy="100" r="48" />
-        <circle cx="100" cy="100" r="30" />
-        {Array.from({ length: 16 }).map((_, i) => (
-          <ellipse
-            key={i}
-            cx="100"
-            cy="35"
-            rx="10"
-            ry="30"
-            transform={`rotate(${i * 22.5} 100 100)`}
+        {[114, 102, 88, 74, 58, 42, 26].map((r, idx) => (
+          <circle
+            key={r}
+            cx="120"
+            cy="120"
+            r={r}
+            strokeDasharray={idx % 2 === 0 ? "3 3" : undefined}
           />
+        ))}
+        {Array.from({ length: 24 }).map((_, i) => (
+          <g key={i} transform={`rotate(${i * 15} 120 120)`}>
+            <ellipse cx="120" cy="34" rx="7" ry="26" fill="currentColor" fillOpacity="0.08" />
+            <ellipse cx="120" cy="68" rx="5" ry="18" />
+          </g>
         ))}
       </svg>
 
@@ -119,31 +119,40 @@ export function CountdownSection() {
       <DiamondDivider className="relative z-10 mb-6" />
 
       {/* Ornate SAVE THE DATE Jharokha Banner */}
-      <div className="relative z-10 mx-auto mb-12 max-w-md">
-        <div className="relative rounded-md border-4 border-[#e8cb8a] bg-gradient-to-b from-[#f38020] via-[#e8a825] to-[#f4c430] p-2.5 shadow-xl">
+      <div className="relative z-10 mx-auto mb-12 max-w-lg">
+        <div className="relative rounded-md border-4 border-[#f6e3a8] bg-gradient-to-b from-[#f38020] via-[#e8a825] to-[#f4c430] p-3.5 shadow-xl">
+          {/* Pearl Dots along bottom & side borders */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-1 flex justify-between" aria-hidden="true">
+            {Array.from({ length: 18 }).map((_, i) => (
+              <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#fff8dc]/90 shadow-sm" />
+            ))}
+          </div>
+
           {/* Corner Lotus SVGs */}
           <svg
-            viewBox="0 0 32 24"
-            className="absolute top-1.5 left-2 h-5 w-6"
+            viewBox="0 0 40 30"
+            className="absolute top-1.5 left-2 h-7 w-9 drop-shadow"
             aria-hidden="true"
           >
-            <path d="M16 2c3 5 5 10 0 16-5-6-3-11 0-16Z" fill="#f472b6" />
-            <path d="M16 18c-6-1-10-5-11-11 5 2 8 6 11 11Z" fill="#ec4899" />
-            <path d="M16 18c6-1 10-5 11-11-5 2-8 6-11 11Z" fill="#ec4899" />
+            <path d="M20 2c4 6 6 12 0 20-6-8-4-14 0-20Z" fill="#f9a8d4" />
+            <path d="M20 22c-7-1-12-6-14-14 6 3 10 8 14 14Z" fill="#ec4899" />
+            <path d="M20 22c7-1 12-6 14-14-6 3-10 8-14 14Z" fill="#ec4899" />
+            <path d="M12 24h16" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
           <svg
-            viewBox="0 0 32 24"
-            className="absolute top-1.5 right-2 h-5 w-6"
+            viewBox="0 0 40 30"
+            className="absolute top-1.5 right-2 h-7 w-9 drop-shadow"
             aria-hidden="true"
           >
-            <path d="M16 2c3 5 5 10 0 16-5-6-3-11 0-16Z" fill="#f472b6" />
-            <path d="M16 18c-6-1-10-5-11-11 5 2 8 6 11 11Z" fill="#ec4899" />
-            <path d="M16 18c6-1 10-5 11-11-5 2-8 6-11 11Z" fill="#ec4899" />
+            <path d="M20 2c4 6 6 12 0 20-6-8-4-14 0-20Z" fill="#f9a8d4" />
+            <path d="M20 22c-7-1-12-6-14-14 6 3 10 8 14 14Z" fill="#ec4899" />
+            <path d="M20 22c7-1 12-6 14-14-6 3-10 8-14 14Z" fill="#ec4899" />
+            <path d="M12 24h16" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
 
-          {/* Inner Crimson Arch */}
-          <div className="rounded-t-[44px] border-2 border-[#f6e3a8]/85 bg-gradient-to-b from-[#a5121d] to-[#740912] px-6 py-8 shadow-inner">
-            <h2 className="font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-3xl tracking-[0.18em] text-[#fbf7f0] uppercase">
+          {/* Inner Crimson Scalloped Arch */}
+          <div className="relative rounded-t-[48px] border-2 border-dotted border-[#fff8dc]/90 bg-gradient-to-b from-[#a5121d] to-[#6e0811] px-8 py-9 shadow-inner">
+            <h2 className="font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-3xl tracking-[0.2em] text-[#fbf7f0] uppercase">
               SAVE THE DATE
             </h2>
           </div>
@@ -153,28 +162,41 @@ export function CountdownSection() {
           ⌄
         </div>
 
-        {/* Jewel Rosette Mandala SVG */}
+        {/* Intricate Multi-Layered Jewel Rosette Mandala SVG */}
         <svg
-          viewBox="0 0 100 100"
-          className="mx-auto mt-6 h-24 w-24 drop-shadow-md"
+          viewBox="0 0 120 120"
+          className="mx-auto mt-6 h-28 w-28 drop-shadow-md"
           aria-hidden="true"
         >
-          <circle cx="50" cy="50" r="46" fill="#080e2c" stroke="#d4a94b" strokeWidth="2" />
-          {Array.from({ length: 12 }).map((_, i) => (
+          <circle cx="60" cy="60" r="56" fill="#080e2c" stroke="#d4a94b" strokeWidth="1.5" />
+          {Array.from({ length: 24 }).map((_, i) => (
             <ellipse
-              key={i}
-              cx="50"
-              cy="22"
-              rx="7"
-              ry="18"
-              fill={i % 2 === 0 ? "#2b7a78" : "#8c2c4e"}
+              key={`outer-${i}`}
+              cx="60"
+              cy="18"
+              rx="4.5"
+              ry="14"
+              fill={i % 2 === 0 ? "#2b7a78" : "#3b82f6"}
               stroke="#e8cb8a"
-              strokeWidth="0.8"
-              transform={`rotate(${i * 30} 50 50)`}
+              strokeWidth="0.6"
+              transform={`rotate(${i * 15} 60 60)`}
             />
           ))}
-          <circle cx="50" cy="50" r="14" fill="#d4a94b" />
-          <circle cx="50" cy="50" r="7" fill="#080e2c" />
+          {Array.from({ length: 16 }).map((_, i) => (
+            <ellipse
+              key={`mid-${i}`}
+              cx="60"
+              cy="32"
+              rx="5"
+              ry="12"
+              fill={i % 2 === 0 ? "#8c2c4e" : "#5eead4"}
+              stroke="#080e2c"
+              strokeWidth="0.6"
+              transform={`rotate(${i * 22.5} 60 60)`}
+            />
+          ))}
+          <circle cx="60" cy="60" r="14" fill="#d4a94b" stroke="#fbf7f0" strokeWidth="1" />
+          <circle cx="60" cy="60" r="6" fill="#2b7a78" />
         </svg>
       </div>
 
