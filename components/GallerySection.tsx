@@ -7,72 +7,137 @@ import { RevealOnScroll, SectionHeading } from "./Ornaments";
 export function GallerySection() {
   const [index, setIndex] = useState(0);
   const photos = WEDDING_DATA.gallery;
-  const current = photos[index];
+  const prevIdx = index === 0 ? photos.length - 1 : index - 1;
+  const nextIdx = index === photos.length - 1 ? 0 : index + 1;
 
-  const prev = () => setIndex((i) => (i === 0 ? photos.length - 1 : i - 1));
-  const next = () => setIndex((i) => (i === photos.length - 1 ? 0 : i + 1));
+  const current = photos[index];
+  const prevPhoto = photos[prevIdx];
+  const nextPhoto = photos[nextIdx];
+
+  const getPhotoSrc = (id: number) => {
+    if (id === 1) return "/images/gallery-1.jpg";
+    if (id === 2 || id === 5) return "/images/grand-palace.jpg";
+    if (id === 7) return "/images/peacock-gate.jpg";
+    return "/images/gallery-1.jpg";
+  };
+
+  const prev = () => setIndex(prevIdx);
+  const next = () => setIndex(nextIdx);
 
   return (
-    <section className="py-16 sm:py-20 px-4">
-      <RevealOnScroll className="mx-auto max-w-4xl">
-        <SectionHeading
-          subtitle="Moments to treasure"
-          title="Royal Gallery"
-        />
+    <section className="relative overflow-hidden py-16 sm:py-20 px-4 bg-gradient-to-b from-[#fcefe3] via-[#fbf7f0] to-[#fcefe3]">
+      {/* Subtle Diamond Lattice Background */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "radial-gradient(#d4a94b 1px, transparent 1px), radial-gradient(#d4a94b 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+          backgroundPosition: "0 0, 16px 16px",
+        }}
+      />
 
-        <div className="relative overflow-hidden rounded-2xl border-2 border-[#d4a94b]/50 bg-white p-3 shadow-md">
-          {/* Slide */}
-          <div
-            className={`relative flex h-72 sm:h-96 w-full flex-col items-center justify-center rounded-xl bg-gradient-to-br ${current.gradient} p-6 text-center text-[#fbf7f0] transition-all duration-500`}
+      <RevealOnScroll className="relative z-10 mx-auto max-w-5xl">
+        <SectionHeading subtitle="Moments to treasure" title="Royal Gallery" />
+
+        {/* 3-Arch Ornate Gold Jharokha Display */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          {/* Left Dimmed Arch */}
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous photo"
+            className="hidden md:flex md:col-span-3 rounded-xl border-2 border-[#b16f23]/60 bg-gradient-to-b from-[#8f7948] to-[#5c4c29] p-3 opacity-65 hover:opacity-95 transition-opacity shadow-lg cursor-pointer"
           >
-            <span className="mb-3 rounded-full border border-[#e8cb8a]/50 bg-[#080e2c]/40 px-4 py-1 text-xs uppercase tracking-[0.25em] text-[#e8cb8a]">
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(photos.length).padStart(2, "0")}
-            </span>
-            <h3 className="font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-4xl mb-2">
-              {current.title}
-            </h3>
-            <p className="font-[family-name:var(--font-cormorant)] italic text-lg sm:text-xl text-[#e8cb8a]">
-              {current.caption}
-            </p>
-          </div>
-
-          {/* Controls */}
-          <div className="mt-4 flex items-center justify-between gap-4 px-2 pb-1">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous photo"
-              className="rounded-full border border-[#d4a94b]/60 px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-[#8c2c4e] transition-colors hover:bg-[#d4a94b] hover:text-white cursor-pointer"
-            >
-              Prev
-            </button>
-
-            <div className="flex items-center gap-2">
-              {photos.map((photo, idx) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setIndex(idx)}
-                  aria-label={`Show photo ${idx + 1}`}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    idx === index
-                      ? "w-6 bg-[#9e141e]"
-                      : "w-2.5 bg-[#d4a94b]/50 hover:bg-[#d4a94b]"
-                  }`}
-                />
-              ))}
+            <div className="relative h-60 w-full overflow-hidden rounded-t-[60px] rounded-b-lg border-2 border-[#e8cb8a]/40">
+              <img
+                src={getPhotoSrc(prevPhoto.id)}
+                alt={prevPhoto.title}
+                className="h-full w-full object-cover"
+              />
             </div>
+          </button>
 
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next photo"
-              className="rounded-full border border-[#d4a94b]/60 px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-[#8c2c4e] transition-colors hover:bg-[#d4a94b] hover:text-white cursor-pointer"
-            >
-              Next
-            </button>
+          {/* Center Active Gold Jharokha Frame */}
+          <div className="md:col-span-6 mx-auto w-full max-w-sm rounded-xl border-2 border-[#f6e3a8] bg-gradient-to-b from-[#e8cb8a] via-[#d4a94b] to-[#b16f23] p-4 shadow-2xl">
+            <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-t-[90px] rounded-b-lg border-4 border-[#740912]">
+              <img
+                src={getPhotoSrc(current.id)}
+                alt={current.title}
+                className="h-full w-full object-cover transition-all duration-500"
+              />
+            </div>
           </div>
+
+          {/* Right Dimmed Arch */}
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next photo"
+            className="hidden md:flex md:col-span-3 rounded-xl border-2 border-[#b16f23]/60 bg-gradient-to-b from-[#8f7948] to-[#5c4c29] p-3 opacity-65 hover:opacity-95 transition-opacity shadow-lg cursor-pointer"
+          >
+            <div className="relative h-60 w-full overflow-hidden rounded-t-[60px] rounded-b-lg border-2 border-[#e8cb8a]/40">
+              <img
+                src={getPhotoSrc(nextPhoto.id)}
+                alt={nextPhoto.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </button>
+        </div>
+
+        {/* Crimson Ribbon Banner */}
+        <div className="mx-auto mt-6 max-w-xs rounded-md border border-[#d4a94b]/60 bg-gradient-to-r from-[#690911] via-[#8f0f1b] to-[#690911] px-6 py-3 text-center shadow-md">
+          <p className="font-[family-name:var(--font-script)] text-2xl sm:text-3xl text-[#f6e3a8]">
+            {current.title}
+          </p>
+          <p className="text-[11px] tracking-[0.25em] text-[#e8cb8a]/85">
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(photos.length).padStart(2, "0")}
+          </p>
+        </div>
+
+        {/* Circular Arrows + 7 Mini Arched Thumbnails */}
+        <div className="mt-6 flex items-center justify-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous photo"
+            className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#d4a94b] bg-[#8f0f1b] text-sm text-[#f6e3a8] shadow hover:scale-105 transition-transform cursor-pointer"
+          >
+            ‹
+          </button>
+
+          <div className="flex items-center gap-2">
+            {photos.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setIndex(idx)}
+                aria-label={`Show photo ${idx + 1}`}
+                className={`h-10 w-8 overflow-hidden rounded-t-full rounded-b-sm border transition-all cursor-pointer ${
+                  idx === index
+                    ? "scale-115 border-2 border-[#d4a94b] shadow-md"
+                    : "opacity-55 border-[#d4a94b]/40 hover:opacity-90"
+                }`}
+              >
+                <img
+                  src={getPhotoSrc(photo.id)}
+                  alt={photo.title}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next photo"
+            className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#d4a94b] bg-[#8f0f1b] text-sm text-[#f6e3a8] shadow hover:scale-105 transition-transform cursor-pointer"
+          >
+            ›
+          </button>
         </div>
       </RevealOnScroll>
     </section>

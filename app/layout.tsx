@@ -5,6 +5,7 @@ import {
   Cormorant_Garamond,
   Inter,
 } from "next/font/google";
+import { Agentation } from "agentation";
 import "./globals.css";
 
 const cinzelDecorative = Cinzel_Decorative({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-screen bg-[#fbf7f0] text-[#3a2e38] font-sans selection:bg-[#d4a94b]/30 selection:text-[#8c2c4e]">
         {children}
+        {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
   );

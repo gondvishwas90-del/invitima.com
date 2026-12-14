@@ -162,42 +162,12 @@ export function CountdownSection() {
           ⌄
         </div>
 
-        {/* Intricate Multi-Layered Jewel Rosette Mandala SVG */}
-        <svg
-          viewBox="0 0 120 120"
-          className="mx-auto mt-6 h-28 w-28 drop-shadow-md"
-          aria-hidden="true"
-        >
-          <circle cx="60" cy="60" r="56" fill="#080e2c" stroke="#d4a94b" strokeWidth="1.5" />
-          {Array.from({ length: 24 }).map((_, i) => (
-            <ellipse
-              key={`outer-${i}`}
-              cx="60"
-              cy="18"
-              rx="4.5"
-              ry="14"
-              fill={i % 2 === 0 ? "#2b7a78" : "#3b82f6"}
-              stroke="#e8cb8a"
-              strokeWidth="0.6"
-              transform={`rotate(${i * 15} 60 60)`}
-            />
-          ))}
-          {Array.from({ length: 16 }).map((_, i) => (
-            <ellipse
-              key={`mid-${i}`}
-              cx="60"
-              cy="32"
-              rx="5"
-              ry="12"
-              fill={i % 2 === 0 ? "#8c2c4e" : "#5eead4"}
-              stroke="#080e2c"
-              strokeWidth="0.6"
-              transform={`rotate(${i * 22.5} 60 60)`}
-            />
-          ))}
-          <circle cx="60" cy="60" r="14" fill="#d4a94b" stroke="#fbf7f0" strokeWidth="1" />
-          <circle cx="60" cy="60" r="6" fill="#2b7a78" />
-        </svg>
+        {/* Jewel Rosette Mandala */}
+        <img
+          src="/images/jewel-rosette.png"
+          alt="Royal Jewel Rosette"
+          className="mx-auto mt-6 h-28 w-28 object-contain drop-shadow-md"
+        />
       </div>
 
       <RevealOnScroll className="relative z-10 mx-auto max-w-3xl">
