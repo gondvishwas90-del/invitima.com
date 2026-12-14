@@ -157,6 +157,22 @@ export function ContactFooterSection() {
             className="w-full h-auto block mix-blend-multiply"
           />
         </div>
+
+        {/* Made with Invitima Badge */}
+        <div className="relative z-10 flex justify-center px-4 py-6">
+          <a
+            href="https://invitima.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-inter text-xs tracking-wide no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 text-stone-600 hover:text-stone-900 focus-visible:outline-stone-700"
+          >
+            Made with
+            <span aria-hidden="true" className="inline-flex items-center text-[#9e141e]">
+              ✦
+            </span>
+            <span className="font-semibold">Invitima</span>
+          </a>
+        </div>
       </footer>
     </>
   );
