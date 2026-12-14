@@ -119,43 +119,96 @@ export function CountdownSection() {
       <DiamondDivider className="relative z-10 mb-6" />
 
       {/* Ornate SAVE THE DATE Jharokha Banner */}
-      <div className="relative z-10 mx-auto mb-12 max-w-lg">
-        <div className="relative rounded-md border-4 border-[#f6e3a8] bg-gradient-to-b from-[#f38020] via-[#e8a825] to-[#f4c430] p-3.5 shadow-xl">
-          {/* Pearl Dots along bottom & side borders */}
-          <div className="pointer-events-none absolute inset-x-4 bottom-1 flex justify-between" aria-hidden="true">
-            {Array.from({ length: 18 }).map((_, i) => (
-              <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#fff8dc]/90 shadow-sm" />
-            ))}
-          </div>
+      <div className="relative z-10 mx-auto mb-12 max-w-md">
+        <div className="relative mx-auto w-full aspect-[320/150] flex items-center justify-center bg-gradient-to-b from-[#a5121d] to-[#6e0811] rounded-md shadow-xl">
+          <h2 className="relative z-10 font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-3xl tracking-[0.2em] text-[#fbf7f0] uppercase">
+            SAVE THE DATE
+          </h2>
 
-          {/* Corner Lotus SVGs */}
           <svg
-            viewBox="0 0 40 30"
-            className="absolute top-1.5 left-2 h-7 w-9 drop-shadow"
             aria-hidden="true"
+            viewBox="0 0 320 150"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            style={{ filter: "drop-shadow(rgba(60, 20, 0, 0.35) 0px 10px 14px)" }}
           >
-            <path d="M20 2c4 6 6 12 0 20-6-8-4-14 0-20Z" fill="#f9a8d4" />
-            <path d="M20 22c-7-1-12-6-14-14 6 3 10 8 14 14Z" fill="#ec4899" />
-            <path d="M20 22c7-1 12-6 14-14-6 3-10 8-14 14Z" fill="#ec4899" />
-            <path d="M12 24h16" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" />
+            <defs>
+              <linearGradient id="rgw-paint-re" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0.3733" stopColor="#f36b1c" />
+                <stop offset="0.3733" stopColor="#f8c21b" />
+              </linearGradient>
+              <linearGradient id="rgw-petal-re" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="#e8336d" />
+                <stop offset="75%" stopColor="#e8336d" />
+                <stop offset="100%" stopColor="#fff3f6" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M3 0 H317 Q320 0 320 3 V147 Q320 150 317 150 H3 Q0 150 0 147 V3 Q0 0 3 0 Z M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 56 L296 126 Z"
+              fillRule="evenodd"
+              fill="url(#rgw-paint-re)"
+            />
+            <rect x="5" y="5" width="310" height="140" rx="2" fill="none" stroke="#fff" strokeWidth="0.9" />
+            <line x1="5" y1="56" x2="20" y2="56" stroke="#fff" strokeWidth="0.7" />
+            <line x1="300" y1="56" x2="315" y2="56" stroke="#fff" strokeWidth="0.7" />
+            <path
+              d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 56 L296 126 Z"
+              fill="none"
+              stroke="#c98a00"
+              strokeWidth="4"
+            />
+            <path
+              d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 56 L296 126 Z"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="0.7"
+            />
+            <g transform="translate(160 75) scale(1.035 1.1) translate(-160 -75)">
+              <path
+                d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 56 L296 126"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeDasharray="0 3.2"
+              />
+            </g>
+            <g transform="translate(15 30) scale(1.6)">
+              <path d="M-7 1 Q 0 -3 7 1 Q 0 3.5 -7 1 Z" fill="#2e8b3a" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-62) scale(0.78)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(62) scale(0.78)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-32) scale(0.92)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(32) scale(0.92)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <circle cy="-1.2" r="1.1" fill="#ffd34d" />
+            </g>
+            <g transform="translate(305 30) scale(1.6)">
+              <path d="M-7 1 Q 0 -3 7 1 Q 0 3.5 -7 1 Z" fill="#2e8b3a" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-62) scale(0.78)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(62) scale(0.78)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-32) scale(0.92)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(32) scale(0.92)" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" fill="url(#rgw-petal-re)" stroke="#fff" strokeWidth="0.35" />
+              <circle cy="-1.2" r="1.1" fill="#ffd34d" />
+            </g>
+            {/* Top Pearl Curves & Center Bindi */}
+            <path d="M26 13 Q 80 2 148 10" fill="none" stroke="#fff" strokeWidth="0.9" strokeLinecap="round" strokeDasharray="0 2.2" />
+            <path d="M294 13 Q 240 2 172 10" fill="none" stroke="#fff" strokeWidth="0.9" strokeLinecap="round" strokeDasharray="0 2.2" />
+            <circle cx="160" cy="11" r="2.2" fill="#fff" />
+            <circle cx="160" cy="11" r="1" fill="#e8336d" />
+            {/* Bottom Mirror Glint Diamonds */}
+            {Array.from({ length: 34 }).map((_, i) => {
+              const x = 18 + i * 8.5;
+              return (
+                <path
+                  key={`mirror-${i}`}
+                  d={`M${x} 135.6 L${x + 1.8} 138 L${x} 140.4 L${x - 1.8} 138 Z`}
+                  fill="#eef3f7"
+                  stroke="#fff"
+                  strokeWidth="0.25"
+                />
+              );
+            })}
           </svg>
-          <svg
-            viewBox="0 0 40 30"
-            className="absolute top-1.5 right-2 h-7 w-9 drop-shadow"
-            aria-hidden="true"
-          >
-            <path d="M20 2c4 6 6 12 0 20-6-8-4-14 0-20Z" fill="#f9a8d4" />
-            <path d="M20 22c-7-1-12-6-14-14 6 3 10 8 14 14Z" fill="#ec4899" />
-            <path d="M20 22c7-1 12-6 14-14-6 3-10 8-14 14Z" fill="#ec4899" />
-            <path d="M12 24h16" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-
-          {/* Inner Crimson Scalloped Arch */}
-          <div className="relative rounded-t-[48px] border-2 border-dotted border-[#fff8dc]/90 bg-gradient-to-b from-[#a5121d] to-[#6e0811] px-8 py-9 shadow-inner">
-            <h2 className="font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-3xl tracking-[0.2em] text-[#fbf7f0] uppercase">
-              SAVE THE DATE
-            </h2>
-          </div>
         </div>
 
         <div className="mt-4 text-[#9e141e] text-lg" aria-hidden="true">
@@ -166,7 +219,8 @@ export function CountdownSection() {
         <img
           src="/images/jewel-rosette.png"
           alt="Royal Jewel Rosette"
-          className="mx-auto mt-6 h-28 w-28 object-contain drop-shadow-md"
+          className="rgw-spin mx-auto mt-6 h-28 w-28 object-contain drop-shadow-md"
+          style={{ "--rgw-time": "60s" } as React.CSSProperties}
         />
       </div>
 
@@ -184,25 +238,95 @@ export function CountdownSection() {
           Counting the moments
         </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+        <div className="mx-auto grid w-full max-w-2xl grid-cols-4 gap-2.5 sm:gap-5 lg:max-w-3xl lg:gap-7">
           {units.map((unit, idx) => {
-            const archColors = [
-              "from-[#f38020] to-[#d48817] border-[#f6e3a8]",
-              "from-[#1d4e89] to-[#0e2a4d] border-[#e8cb8a]",
-              "from-[#b03a63] to-[#7a1c3d] border-[#f3dde4]",
-              "from-[#9e141e] to-[#690911] border-[#e8cb8a]",
-            ];
+            const topColors = ["#f36b1c", "#2f6fd6", "#ff8a1e", "#1e4fbf"];
+            const bottomColors = ["#f8c21b", "#f8c21b", "#d81b60", "#e53935"];
             return (
               <div
                 key={unit.label}
-                className={`rounded-t-[36px] rounded-b-xl border-2 bg-gradient-to-b ${archColors[idx]} px-4 py-6 shadow-md text-[#fbf7f0]`}
+                className="relative aspect-[100/150] w-full flex flex-col items-center justify-center animate-float-slow"
               >
-                <div className="font-[family-name:var(--font-cinzel-decorative)] text-3xl sm:text-4xl text-[#f6e3a8]">
-                  {String(unit.value).padStart(2, "0")}
+                {/* Crimson Inner Arch */}
+                <div
+                  className="absolute inset-x-[15%] top-[17%] bottom-[22%] flex items-center justify-center rounded-t-[30px]"
+                  style={{
+                    background:
+                      "radial-gradient(at 50% 35%, #9e141e, #4a070d)",
+                    boxShadow: "inset 0 0 14px 3px rgba(0,0,0,0.45)",
+                  }}
+                >
+                  <span className="font-[family-name:var(--font-cinzel-decorative)] text-2xl sm:text-4xl font-bold text-[#f6e3a8] drop-shadow-[0_2px_3px_rgba(40,0,0,0.7)]">
+                    {String(unit.value).padStart(2, "0")}
+                  </span>
                 </div>
-                <div className="mt-1.5 text-[11px] uppercase tracking-[0.22em] text-[#fbf7f0]/90">
-                  {unit.label}
-                </div>
+
+                {/* Jharokha Arch Frame SVG */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 150"
+                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible drop-shadow-[0_8px_10px_rgba(60,20,0,0.35)]"
+                >
+                  <defs>
+                    <linearGradient id={`cd-paint-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0.3733" stopColor={topColors[idx]} />
+                      <stop offset="0.3733" stopColor={bottomColors[idx]} />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 147 V34 Q0 4 50 2 Q100 4 100 34 V147 Q100 150 97 150 H3 Q0 150 0 147 Z M15 116 L15 56 A5.9752 5.9752 0 0 1 17.296 46.64 A5.6941 5.6941 0 0 1 23.288 39.68 A6.1220 6.1220 0 0 1 31.632 34.4 A6.3870 6.3870 0 0 1 40.984 30.08 A6.1356 6.1356 0 0 1 50 26 A6.1356 6.1356 0 0 1 59.016 30.08 A6.3870 6.3870 0 0 1 68.368 34.4 A6.1220 6.1220 0 0 1 76.712 39.68 A5.6941 5.6941 0 0 1 82.704 46.64 A5.9752 5.9752 0 0 1 85 56 L85 56 L85 116 Z"
+                    fillRule="evenodd"
+                    fill={`url(#cd-paint-${idx})`}
+                  />
+                  <path d="M4 145 V35 Q4 8 50 6 Q96 8 96 35 V145 Z" fill="none" stroke="#fff" strokeWidth="0.9" />
+                  <path
+                    d="M15 116 L15 56 A5.9752 5.9752 0 0 1 17.296 46.64 A5.6941 5.6941 0 0 1 23.288 39.68 A6.1220 6.1220 0 0 1 31.632 34.4 A6.3870 6.3870 0 0 1 40.984 30.08 A6.1356 6.1356 0 0 1 50 26 A6.1356 6.1356 0 0 1 59.016 30.08 A6.3870 6.3870 0 0 1 68.368 34.4 A6.1220 6.1220 0 0 1 76.712 39.68 A5.6941 5.6941 0 0 1 82.704 46.64 A5.9752 5.9752 0 0 1 85 56 L85 56 L85 116 Z"
+                    fill="none"
+                    stroke="#c98a00"
+                    strokeWidth="3.6"
+                  />
+                  <line x1="10" y1="123" x2="90" y2="123" stroke="#fff" strokeWidth="0.6" />
+                  {[60, 69, 78, 87, 96, 105].map((y) => (
+                    <g key={y}>
+                      <path
+                        d={`M7.5 ${y} L9 ${y + 2} L7.5 ${y + 4} L6 ${y + 2} Z`}
+                        fill="#eef3f7"
+                        stroke="#fff"
+                        strokeWidth="0.25"
+                      />
+                      <path
+                        d={`M92.5 ${y} L94 ${y + 2} L92.5 ${y + 4} L91 ${y + 2} Z`}
+                        fill="#eef3f7"
+                        stroke="#fff"
+                        strokeWidth="0.25"
+                      />
+                    </g>
+                  ))}
+                  <circle cx="11" cy="134" r="2.2" fill="#fff" />
+                  <circle cx="11" cy="134" r="1" fill="#e8336d" />
+                  <circle cx="89" cy="134" r="2.2" fill="#fff" />
+                  <circle cx="89" cy="134" r="1" fill="#e8336d" />
+                  {/* Top Lotus */}
+                  <g transform="translate(50 22) scale(1.05)">
+                    <path d="M-7 1 Q 0 -3 7 1 Q 0 3.5 -7 1 Z" fill="#2e8b3a" />
+                    <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-62) scale(0.78)" fill="#e8336d" stroke="#fff" strokeWidth="0.35" />
+                    <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(62) scale(0.78)" fill="#e8336d" stroke="#fff" strokeWidth="0.35" />
+                    <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-32) scale(0.92)" fill="#e8336d" stroke="#fff" strokeWidth="0.35" />
+                    <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(32) scale(0.92)" fill="#e8336d" stroke="#fff" strokeWidth="0.35" />
+                    <path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" fill="#e8336d" stroke="#fff" strokeWidth="0.35" />
+                    <circle cy="-1.2" r="1.1" fill="#ffd34d" />
+                  </g>
+                  <text
+                    x="50"
+                    y="137"
+                    textAnchor="middle"
+                    fill="#fff"
+                    className="font-[family-name:var(--font-cinzel-decorative)]"
+                    style={{ fontSize: "9.5px", letterSpacing: "0.12em" }}
+                  >
+                    {unit.label}
+                  </text>
+                </svg>
               </div>
             );
           })}

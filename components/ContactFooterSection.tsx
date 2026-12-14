@@ -130,7 +130,8 @@ export function ContactFooterSection() {
           <img
             src="/images/jewel-rosette.png"
             alt="Royal Jewel Rosette"
-            className="mx-auto mb-6 h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-md"
+            className="rgw-spin mx-auto mb-6 h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-md"
+            style={{ "--rgw-time": "60s" } as React.CSSProperties}
           />
 
           <p className="font-[family-name:var(--font-script)] text-3xl sm:text-4xl text-[#b16f23] mb-3">

@@ -1,4 +1,6 @@
 import { GateOverlay } from "@/components/GateOverlay";
+import { FallingPetals } from "@/components/FallingPetals";
+import { RoyalBackground } from "@/components/RoyalBackground";
 import { HeroSection } from "@/components/HeroSection";
 import { CountdownSection } from "@/components/CountdownSection";
 import { ScratchCardSection } from "@/components/ScratchCardSection";
@@ -14,7 +16,9 @@ import { ContactFooterSection } from "@/components/ContactFooterSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#fbf7f0] text-[#3a2e38]">
+    <main className="relative isolate min-h-screen text-[#3a2e38]">
+      <RoyalBackground />
+      <FallingPetals />
       <GateOverlay />
       <HeroSection />
       <CountdownSection />

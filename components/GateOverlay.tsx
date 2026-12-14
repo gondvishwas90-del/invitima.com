@@ -4,26 +4,29 @@ import { useState } from "react";
 import { WEDDING_DATA } from "@/data/wedding";
 
 export function GateOverlay({ onOpen }: { onOpen?: () => void }) {
-  const [opening, setOpening] = useState(false);
+  const [stage, setStage] = useState<"idle" | "doors" | "zoom">("idle");
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed) return null;
 
   const handleOpen = () => {
-    if (opening) return;
-    setOpening(true);
+    if (stage !== "idle") return;
+    setStage("doors");
     onOpen?.();
     setTimeout(() => {
+      setStage("zoom");
+    }, 650);
+    setTimeout(() => {
       setDismissed(true);
-    }, 900);
+    }, 1550);
   };
 
   return (
     <div
       onClick={handleOpen}
       className={`fixed inset-0 z-50 flex flex-col items-center justify-end bg-[#080e2c] text-[#fbf7f0] transition-all duration-900 ease-in-out cursor-pointer select-none ${
-        opening
-          ? "opacity-0 scale-110 pointer-events-none"
+        stage === "zoom"
+          ? "opacity-0 scale-150 pointer-events-none"
           : "opacity-100 scale-100"
       }`}
       role="dialog"
@@ -37,6 +40,31 @@ export function GateOverlay({ onOpen }: { onOpen?: () => void }) {
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
+      {/* Center Wooden Door Split Animation */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[48%] mx-auto w-44 sm:w-56 overflow-hidden">
+        <div
+          className={`absolute inset-y-0 left-0 w-1/2 bg-[#3d2314]/85 border-r border-[#d4a94b]/60 transition-transform duration-700 ease-in-out ${
+            stage !== "idle" ? "-translate-x-full" : "translate-x-0 opacity-0"
+          }`}
+        />
+        <div
+          className={`absolute inset-y-0 right-0 w-1/2 bg-[#3d2314]/85 border-l border-[#d4a94b]/60 transition-transform duration-700 ease-in-out ${
+            stage !== "idle" ? "translate-x-full" : "translate-x-0 opacity-0"
+          }`}
+        />
+      </div>
+
+      {/* Warm Golden Light Bloom when walking through the gate */}
+      <div
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+          stage === "zoom" ? "opacity-100" : stage === "doors" ? "opacity-55" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(255,232,179,0.95) 0%, rgba(232,190,120,0.85) 55%, rgba(160,120,70,0.9) 100%)",
+        }}
+      />
+
       {/* Subtle bottom vignette */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -47,7 +75,11 @@ export function GateOverlay({ onOpen }: { onOpen?: () => void }) {
       />
 
       {/* Center Tap-to-Open Golden Button */}
-      <div className="relative z-10 flex flex-col items-center mb-10 sm:mb-14">
+      <div
+        className={`relative z-10 flex flex-col items-center mb-10 sm:mb-14 transition-opacity duration-300 ${
+          stage !== "idle" ? "opacity-0" : "opacity-100"
+        }`}
+      >
         <button
           type="button"
           onClick={(e) => {
@@ -61,10 +93,18 @@ export function GateOverlay({ onOpen }: { onOpen?: () => void }) {
           <span className="pointer-events-none absolute -inset-1.5 rounded-full border border-[#f6e3a8]/70" />
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6 fill-current"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12.5 2a1.5 1.5 0 0 1 1.5 1.5V10h1.25a1.5 1.5 0 0 1 1.5 1.5v.25h.75a1.5 1.5 0 0 1 1.5 1.5v2.92a5.5 5.5 0 0 1-5.5 5.33H11.5a5.5 5.5 0 0 1-4.88-2.96l-2.1-4.05a1.35 1.35 0 0 1 2.24-1.48L8.5 14.5V3.5A1.5 1.5 0 0 1 10 2h2.5Z" />
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v0" />
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
           </svg>
         </button>
 

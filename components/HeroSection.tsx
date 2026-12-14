@@ -3,23 +3,32 @@ import { WEDDING_DATA } from "@/data/wedding";
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#6ea4d8] via-[#f4c08b] to-[#fde4be] pt-12 sm:pt-16 pb-0 text-center">
-      {/* Warm Sunset Sky & Sunbeam Glow */}
+      {/* Warm Sunset Sky & Radiating Sunbeam Rays */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 68%, rgba(255,244,214,0.9) 0%, rgba(251,197,138,0.45) 35%, rgba(110,164,216,0.15) 75%)",
+            "repeating-conic-gradient(at 50% 70%, rgba(255, 236, 190, 0.34) 0deg, rgba(255, 236, 190, 0.34) 4deg, transparent 4deg, transparent 13deg)",
+          maskImage:
+            "radial-gradient(circle at 50% 70%, black 0%, transparent 70vmax)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(55% 42% at 50% 24%, rgba(255, 228, 179, 0.62), transparent 75%)",
         }}
       />
 
       {/* Top Content: Ganesh + Invocation + Names */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 pt-4 sm:pt-8">
         {/* Ganesh Emblem */}
-        <div className="mx-auto mb-2 h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-full border border-[#d4a94b]/60 bg-[#fbf7f0]/80 shadow-sm">
+        <div className="mx-auto mb-1 w-10 md:w-12">
           <img
             src="/images/ganesh.jpg"
             alt="Shree Ganesh"
-            className="h-full w-full object-cover"
+            className="h-auto w-full mix-blend-multiply drop-shadow-[0_1px_6px_rgba(255,236,190,0.8)]"
           />
         </div>
 
@@ -44,10 +53,19 @@ export function HeroSection() {
 
       {/* Bottom Grand Palace Cutout + Scroll Now Pill */}
       <div className="relative -mt-6 sm:-mt-10 w-full">
+        {/* Breathing Golden Aura Behind Palace */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[14%] -translate-x-1/2 -translate-y-1/2 h-[80vw] w-[80vw] md:h-[56vw] md:w-[56vw] animate-pulse"
+          style={{
+            background:
+              "radial-gradient(circle, rgb(255,255,255) 0px, rgb(255,255,255) 6%, rgb(255,246,204) 9%, rgba(255,222,130,0.95) 14%, rgba(255,190,95,0.6) 24%, rgba(255,160,75,0.28) 38%, rgba(255,150,70,0.1) 52%, transparent 70%)",
+          }}
+        />
         <img
           src="/images/grand-palace-cutout.jpg"
           alt="Royal Palace"
-          className="w-full h-auto block mix-blend-multiply"
+          className="relative w-full h-auto block mix-blend-multiply"
         />
 
         {/* Scroll Now Pill */}

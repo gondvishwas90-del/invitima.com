@@ -48,8 +48,8 @@ export function ScratchCardSection() {
   };
 
   return (
-    <section className="py-16 sm:py-20 px-4">
-      <RevealOnScroll className="mx-auto max-w-xl text-center">
+    <section className="py-12 sm:py-16 px-4">
+      <RevealOnScroll className="mx-auto max-w-2xl rounded-3xl border-2 border-[#dea645] bg-[#fff9eb] py-8 px-6 text-center shadow-xl">
         <SectionHeading
           subtitle="Scratch the card below to reveal it"
           title="Save the Date"
